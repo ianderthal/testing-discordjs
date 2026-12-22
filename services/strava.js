@@ -1,5 +1,8 @@
 const { getAllAthletes, updateAthleteTokens, getAthleteByStravaId } = require('./database');
 
+// Base URL for API requests. OAuth endpoints stay on www.strava.com.
+const STRAVA_API_BASE_URL = 'https://v3.api.strava.com';
+
 let accessToken = null;
 let currentAthleteId = null;
 
@@ -68,7 +71,7 @@ async function stravaFetchForAthlete(stravaAthleteId, endpoint) {
     athlete = await refreshAccessTokenForAthlete(athlete);
   }
 
-   const res = await fetch(`https://www.strava.com/api/v3/${endpoint}`, {
+   const res = await fetch(`${STRAVA_API_BASE_URL}/${endpoint}`, {
     headers: { Authorization: `Bearer ${athlete.access_token}` }
   });
 
@@ -92,7 +95,7 @@ async function stravaFetch(endpoint) {
     await refreshAccessToken();
   }
 
-  const res = await fetch(`https://www.strava.com/api/v3/${endpoint}`, {
+  const res = await fetch(`${STRAVA_API_BASE_URL}/${endpoint}`, {
     headers: { Authorization: `Bearer ${accessToken}` }
   });
 
@@ -111,6 +114,7 @@ async function stravaFetch(endpoint) {
 }
 
 module.exports = {
+  STRAVA_API_BASE_URL,
   stravaFetch,
   stravaFetchForAthlete
 };

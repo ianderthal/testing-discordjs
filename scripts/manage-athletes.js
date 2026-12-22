@@ -2,7 +2,7 @@ require('dotenv').config({ path: `.env.${process.env.NODE_ENV || 'development'}`
 
 const { initDatabase, addAthlete, getAllAthletes, updateAthleteProfile } = require('../services/database');
 const { stravaId, profilePictureUrl } = require('../utils/stravaHelpers');
-const { stravaFetchForAthlete } = require('../services/strava');
+const { STRAVA_API_BASE_URL, stravaFetchForAthlete } = require('../services/strava');
 
 const command = process.argv[2];
 
@@ -30,7 +30,7 @@ async function seed() {
   const tokenData = await tokenRes.json();
 
   // Fetch athlete profile
-  const athleteRes = await fetch('https://www.strava.com/api/v3/athlete', {
+  const athleteRes = await fetch(`${STRAVA_API_BASE_URL}/athlete`, {
     headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
 
